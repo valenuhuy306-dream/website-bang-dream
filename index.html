@@ -1,0 +1,424 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bang Dream - My Server</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: white;
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(ellipse at 15% 40%, #174e69 0%, transparent 35%),
+        radial-gradient(ellipse at 85% 30%, #563d36 0%, transparent 35%),
+        linear-gradient(180deg, #071525, #102d45 60%, #061525);
+}
+
+/* BACKGROUND */
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            rgba(5, 15, 30, 0.30),
+            rgba(5, 15, 30, 0.45)
+        ),
+        url("Luffy.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+}
+
+.island {
+    position: absolute;
+    bottom: 28%;
+    font-size: clamp(90px, 15vw, 190px);
+    filter: drop-shadow(0 10px 15px #0008);
+    opacity: .85;
+}
+
+.left-island {
+    left: -25px;
+}
+
+.right-island {
+    right: -20px;
+}
+
+.ship {
+    position: absolute;
+    bottom: 28%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: clamp(100px, 18vw, 190px);
+    filter: drop-shadow(0 10px 15px #0009);
+}
+
+@keyframes wave {
+    from { transform: rotate(-2deg) translateX(-2%); }
+    to { transform: rotate(2deg) translateX(2%); }
+}
+
+.floating {
+    position: absolute;
+    font-size: 38px;
+    animation: float 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 15px #9d7bff);
+}
+
+.f1 { top: 32%; left: 15%; }
+.f2 { top: 48%; left: 19%; animation-delay: 1s; }
+.f3 { top: 52%; right: 14%; animation-delay: 2s; }
+.f4 { top: 35%; right: 17%; animation-delay: 1.5s; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-8deg); }
+    50% { transform: translateY(-18px) rotate(8deg); }
+}
+
+/* HEADER */
+header {
+    margin: 28px auto 0;
+    width: 89%;
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(15, 29, 46, .20);
+    border: 1px solid rgba(190, 220, 255, .35);
+    border-radius: 17px;
+    box-shadow: 0 5px 25px #0006;
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    background: linear-gradient(90deg, #9ffaff, #fff1a7);
+    -webkit-background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 20px #75eaff55;
+}
+
+/* MAIN CARD */
+main {
+    min-height: calc(100vh - 110px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 15px;
+}
+
+.container {
+    width: 100%;
+    max-width: 495px;
+    padding: 35px 30px;
+    text-align: center;
+
+    background: rgba(19, 35, 48, .20);
+    border: 1px solid rgba(190, 225, 255, .3);
+    border-radius: 23px;
+
+    backdrop-filter: blur(10px);
+    box-shadow:
+        0 15px 45px #0008,
+        inset 0 0 20px #ffffff08;
+}
+
+.container h1 {
+    font-size: 37px;
+    line-height: 1.3;
+    margin-bottom: 12px;
+    background: linear-gradient(90deg, #75f2ff, #ffe99b);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.subtitle {
+    font-size: 17px;
+    color: #e0e5eb;
+    margin-bottom: 32px;
+}
+
+/* BUTTONS */
+.btn {
+    position: relative;
+    width: 100%;
+    min-height: 82px;
+    margin-bottom: 17px;
+    padding: 12px 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    border-radius: 18px;
+    text-decoration: none;
+    color: white;
+    font-size: 21px;
+    font-weight: 750;
+
+    background: rgba(255,255,255,.08);
+    transition: .3s ease;
+    overflow: hidden;
+}
+
+.btn-content {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.btn-icon {
+    font-size: 40px;
+}
+
+.arrow {
+    font-size: 35px;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-5px) scale(1.02);
+}
+
+.btn:hover .arrow {
+    transform: translateX(7px);
+}
+
+/* YELLOW */
+.game {
+    border: 2px solid #ffdc68;
+    box-shadow: 0 0 12px #ffda50,
+                inset 0 0 12px #ffdb5033;
+}
+
+.game:hover {
+    box-shadow: 0 0 30px #ffdc68;
+}
+
+/* GREEN */
+.whatsapp {
+    border: 2px solid #35f5a0;
+    box-shadow: 0 0 12px #24e991,
+                inset 0 0 12px #24e99133;
+}
+
+.whatsapp:hover {
+    box-shadow: 0 0 30px #24e991;
+}
+
+/* PURPLE */
+.discord {
+    border: 2px solid #9b91ff;
+    box-shadow: 0 0 12px #8175ff,
+                inset 0 0 12px #8175ff33;
+}
+
+.discord:hover {
+    box-shadow: 0 0 30px #8175ff;
+}
+
+footer {
+    margin-top: 5px;
+    font-size: 12px;
+    color: #aab9c9;
+}
+
+/* RESPONSIVE HP */
+@media (max-width: 600px) {
+    header {
+        min-height: 65px;
+        margin-top: 15px;
+    }
+
+    .logo {
+        font-size: 27px;
+    }
+
+    main {
+        padding: 35px 18px;
+    }
+
+    .container {
+        padding: 30px 20px;
+    }
+
+    .container h1 {
+        font-size: 30px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+    }
+
+    .btn {
+        min-height: 70px;
+        font-size: 16px;
+    }
+
+    .btn-icon {
+        font-size: 32px;
+    }
+
+    .arrow {
+        font-size: 28px;
+    }
+
+    .floating {
+        font-size: 25px;
+    }
+
+    .island {
+        bottom: 20%;
+    }
+
+    .ship {
+        bottom: 20%;
+    }
+}
+
+/* DONATE BUTTONS */
+.donate-group {
+    margin-bottom: 17px;
+}
+
+.donate-group .btn {
+    margin-bottom: 6px;
+}
+
+/* DONATE PINK */
+.donate {
+    border: 2px solid #ff83b5;
+    box-shadow: 0 0 12px #ff5d9e,
+                inset 0 0 12px #ff5d9e33;
+}
+
+.donate:hover {
+    box-shadow: 0 0 30px #ff5d9e;
+}
+
+/* KETERANGAN DONATE */
+.donate-note {
+    display: block;
+    color: #e5edf7;
+    font-size: 12px;
+    line-height: 1.4;
+    margin: 0 4px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+<div class="background">
+    <div class="floating f1"><img src="Dragon_Fruit.png" alt="Dragon_Fruit" width="80"></div>
+    <div class="floating f2"><img src="Kitsune_Fruit.png" alt="Kitsune_Fruit" width="80"></div>
+    <div class="floating f3"><img src="Tiger_Fruit.png" alt="Tiger_Fruit" width="80"></div>
+    <div class="floating f4"><img src="Yeti_Fruit.png" alt="Yeti_Fruit" width="80"></div>
+</div>
+
+<!-- HEADER -->
+<header>
+    <div class="logo"><img src="Bang Dream Logo.png" alt="Bang Dream Logo" width="200"></div>
+</header>
+
+<!-- MAIN CONTENT -->
+<main>
+    <div class="container">
+
+        <h1>
+            Welcome To My<br>
+            Website Cuy
+        </h1>
+
+        <p class="subtitle">
+            Jangan langsung klik tombol di bawah cuy!<br>
+            karena ndak bisa diakses kalau di sini, biar bisa diakses, kalian klik titik tiga di pojok kanan atas dulu habis itu klik buka di browser, jika kalian sudah berpindah ke browser, tombol baru bisa di klik cuy.
+        </p>
+
+        <!-- PRIVATE SERVER -->
+        <a href="https://www.roblox.com/share?code=f01c437ac23f0743ba10c6284506738a&type=Server" 
+           target="_blank" class="btn game">
+
+            <span class="btn-content">
+                <span class="btn-icon"><img src="logo blox fruit.png" alt="Dragon_Fruit" width="60"></span>
+                PRIVATE SERVER GAME
+            </span>
+
+            <span class="arrow">›</span>
+        </a>
+
+        <!-- WHATSAPP -->
+        <a href="https://whatsapp.com/channel/0029Vb8uMtQK0IBo7tQYr61l"
+           target="_blank" class="btn whatsapp">
+
+            <span class="btn-content">
+                <span class="btn-icon"><img src="WhatsApp.png" alt="Dragon_Fruit" width="55"></span>
+                SALURAN WA
+            </span>
+
+            <span class="arrow">›</span>
+        </a>
+
+        <!-- DISCORD -->
+        <a href="https://discord.gg/97JYDNUSq"
+           target="_blank" class="btn discord">
+
+            <span class="btn-content">
+                <span class="btn-icon"><img src="logo Discord.png" alt="Dragon_Fruit" width="50"></span>
+                GABUNG DISCORD
+            </span>
+
+            <span class="arrow">›</span>
+        </a>
+
+<!-- DONATE -->
+<div class="donate-group">
+    <a href="https://sociabuzz.com/dreamvln" class="btn donate">
+        <span class="btn-content">
+            <span class="btn-icon">💖</span>
+            DONATE
+        </span>
+
+        <span class="arrow">›</span>
+    </a>
+
+    <small class="donate-note">
+        Agar Notif Muncul:<br>
+        1. Donate Notif      : Min Rp.1000<br>
+        2. Donate Media Share: Min Rp.5000 (Rp.500/detik = sudah dapat 10 detik)<br>
+        3. Donate Play Musik : Min Rp.10000
+    </small>
+</div>
+
+        <footer>
+            © 2026 Bang Dream. All Rights Reserved.
+        </footer>
+
+    </div>
+</main>
+
+</body>
+</html>
